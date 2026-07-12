@@ -1,9 +1,9 @@
-from FacebookAdsLibrary.main import FacebookAdsLibrary
+from AdsLibrary.main import FacebookAdsLibrary
 
 if __name__ == '__main__':
     fb = FacebookAdsLibrary()
 
-    page_id = fb.get_page_id_by_url('https://www.facebook.com/NoticaribeInfo')
+    page_id = fb.get_company_id('noticaribe peninsular')
     print(f'Internal Facebook ID of the page (company ID) is {page_id}')
 
     ads = fb.get_ads(str(int(page_id))).get('Ads')
