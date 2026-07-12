@@ -1,7 +1,7 @@
 """Install packages as defined in this file into the Python environment."""
 from setuptools import setup, find_packages
 setup(
-    name="FacebookAdsLibrary",
+    name="AdsLibrary",
     author="Farhan Ahmed",
     author_email="jattfarhan10@gmail.com",
     url="https://github.com/faniAhmed/FacebookAdsLibrary",
