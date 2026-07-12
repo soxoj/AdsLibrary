@@ -1,0 +1,14 @@
+{
+  "//": "Copy to .mcp.json (Claude Code auto-loads it) or paste into your Claude Desktop config.",
+  "mcpServers": {
+    "ads-library": {
+      "command": "python",
+      "args": ["-m", "AdsLibrary.mcp_server"],
+      "env": {
+        "META_ACCESS_TOKEN": "",
+        "TIKTOK_CLIENT_KEY": "",
+        "TIKTOK_CLIENT_SECRET": ""
+      }
+    }
+  }
+}

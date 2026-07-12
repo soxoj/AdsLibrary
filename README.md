@@ -22,6 +22,50 @@ Each source is documented in its own section below; the shared `AdSource` /
 `AdQuery` / `Ad` layer that makes them interchangeable is described under
 *Multi-platform abstraction layer*.
 
+## Use as an MCP server (plug into Claude)
+
+The whole collection is exposed over the
+[Model Context Protocol](https://modelcontextprotocol.io), so you can attach it
+to Claude (Code, Desktop, or any MCP client) and let the model call the sources
+as tools — no glue code.
+
+```sh
+pip install -e ".[mcp]"           # installs the `mcp` runtime
+python -m AdsLibrary.mcp_server    # serves over stdio (or: ads-library-mcp)
+```
+
+Register it — Claude Code auto-loads a project-scoped `.mcp.json`; copy the
+template and it's picked up next time you open the repo (for Claude Desktop,
+paste the same block into its config):
+
+```sh
+cp .mcp.json.example .mcp.json
+```
+
+```json
+{
+  "mcpServers": {
+    "ads-library": {
+      "command": "python",
+      "args": ["-m", "AdsLibrary.mcp_server"],
+      "env": { "META_ACCESS_TOKEN": "", "TIKTOK_CLIENT_KEY": "", "TIKTOK_CLIENT_SECRET": "" }
+    }
+  }
+}
+```
+
+Tools exposed:
+
+| Tool | What it does |
+|---|---|
+| `list_sources` | every source, its platform, auth needs, and live capabilities |
+| `search_ads` | keyword / page / advertiser search on any source → normalized ads |
+| `search_advertisers` | resolve advertisers / pages by name |
+| `facebook_page_contacts` | no-auth: page name → its ads → mined emails / phones / websites |
+
+No-auth sources (Meta scraper, Google, LinkedIn, Snapchat, X) work immediately;
+`meta_graph` and `tiktok` read their credentials from the env vars above.
+
 ## Origin — Facebook Ads contact scraper
 
 The project began as a no-auth script that mines contact info (emails, phone
