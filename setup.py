@@ -15,6 +15,14 @@ setup(
         "setuptools>=45.0",
         "Requests>=2.31.0",
     ],
+    extras_require={
+        "mcp": ["mcp>=1.2.0"],
+    },
+    entry_points={
+        "console_scripts": [
+            "ads-library-mcp=AdsLibrary.mcp_server:main",
+        ],
+    },
     classifiers=[
         "Development Status :: 5 - Production/Stable",
         "Environment :: Console",
